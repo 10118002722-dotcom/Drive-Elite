@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <%- include("partials/navbar") %>
+    <section class="fleet-hero">
+
+    <div class="fleet-overlay"></div>
+
+    <div class="fleet-content">
+
+        <!-- LEFT SIDE -->
+        <div class="fleet-left">
+
+            <span class="breadcrumb">HOME → FLEETS</span>
+
+            <h1>
+                Drive Elite Luxury <br>
+                Fleets for You
+            </h1>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="fleet-right">
+            <p>
+                Drive Elite ensures elegance, safety, and refinement.
+                Each vehicle is meticulously prepared for flawless journeys.
+            </p>
+        </div>
+
+    </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <section class="fleet-list">
+
+    <!-- TABS (UI only for now) -->
+    <div class="fleet-tabs">
+    <a href="/fleet?category=suv" class="tab <%= category === 'suv' ? 'active' : '' %>">SUV</a>
+    <a href="/fleet?category=sedan" class="tab <%= category === 'sedan' ? 'active' : '' %>">Sedan</a>
+    <a href="/fleet?category=premium" class="tab <%= category === 'premium' ? 'active' : '' %>">Premium</a>
+    </div>
+
+    <!-- GRID -->
+    <div class="car-grid">
+
+        <% cars.forEach(car => { %>
+
+            <div class="car-card">
+
+                <!-- IMAGE -->
+                <div class="car-image">
+                    <img src="<%= car.image %>" alt="car">
+
+                    <!-- RATING BADGE -->
+                    <div class="rating">⭐ 4.9</div>
+                </div>
+
+                <!-- INFO -->
+                <div class="car-info">
+
+                    <h3><%= car.name %></h3>
+                    <p><%= car.brand %></p>
+
+                    <!-- META -->
+                    <div class="car-meta">
+                        <span>2024</span>
+                        <span>Automatic</span>
+                        <span>4 Passengers</span>
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="car-price">
+                        <span>Start from</span>
+                        <h2>₹<%= car.price %><small>/day</small></h2>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="car-actions">
+                        <a href="/book/<%= car._id %>" class="btn-primary">Reserve Now</a>
+                        <a href="#" class="btn-secondary">See Detail</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</section>
+
+
+
+<section class="cta">
+
+    <div class="cta-content">
+        <h2>
+            Elevate Your Next Journey <br>
+            with a Luxury Ride
+        </h2>
+
+        <p>
+            Enjoy seamless booking, professional chauffeurs, and a premium fleet
+            curated for comfort, moments, and milestones.
+        </p>
+
+        <a href="/fleet" class="cta-btn-main">Start Booking</a>
+    </div>
+
+</section>
+
+
+ <%- include("partials/footer") %>
+    
+
+</section>
+</body>
+</html>

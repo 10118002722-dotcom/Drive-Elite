@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ADMIN PANEL</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+
+
+
+<div class="admin-container">
+
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+        <h2 class="admin-logo">Drive Elite</h2>
+
+        <ul>
+            <li><a href="/admin">Dashboard</a></li>
+            <a href="/admin/manage-bookings">Manage Bookings</a>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-content">
+
+        <!-- YOUR CURRENT PAGE CONTENT HERE -->
+        <h1>Add New Car</h1>
+
+        <form action="/admin/add-car" method="POST" class="admin-form">
+            <input type="text" name="name" placeholder="Car Name" required>
+            <input type="text" name="brand" placeholder="Brand" required>
+            <input type="number" name="price" placeholder="Price per day" required>
+            <input type="text" name="image" placeholder="Image URL" required>
+
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="suv">SUV</option>
+                <option value="sedan">Sedan</option>
+                <option value="premium">Premium</option>
+            </select>
+
+            <button type="submit">Add Car</button>
+        </form>
+
+    </div>
+
+</div>
+
+
+
+</body>
+</html>

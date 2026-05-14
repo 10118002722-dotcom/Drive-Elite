@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGN IN</title>
+     <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include("../partials/navbar") %>
+    <div class="parent">
+
+     <video autoPlay loop muted playsInline class="bg-video">
+        <source src="/images/car-video2.mp4" type="video/mp4" />
+    </video>
+        
+    <div class="box">
+        
+        <h2>CREATE YOUR ACCOUNT </h2>
+        <p class="subtitle">Access your fleet reservation and exclusive offers</p>
+
+        <form action="/register" method="post">
+            <label>NAME</label>
+            <input type="text" name="name" placeholder="name">
+            <label>EMAIL</label>
+            <input type="text" name="email" placeholder="email">
+            <label>PASSWORD</label>
+            <input type="password" name="password" placeholder="password">
+
+            <button type="submit">CREATE ACCOUNT</button>
+            <p class="bottom-text">
+                Already have an account? <a href="/login">LOGIN</a>
+            </p>
+        
+        </form>
+        
+        </div>
+    
+    </div>
+    <%- include("../partials/footer") %>
+</body>
+</html>

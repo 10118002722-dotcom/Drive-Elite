@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drive Elite</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <script>
+    window.addEventListener("scroll", function () {
+    const navbar = document.querySelector(".navbar");
+
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+    });
+    </script>
+
+
+
+    <!-- NAVBAR -->
+    <%- include("partials/navbar") %>
+
+    <section class="hero">
+
+    <!-- LEFT CONTENT -->
+    <div class="hero-left">
+        <h1>
+            Luxury Rides Crafted <br>
+            for Exceptional <br>
+            Moments
+        </h1>
+
+        <div class="hero-bottom">
+            <p>
+                Premium luxury cars with professional chauffeurs
+                and seamless booking. Perfect for business trips,
+                weddings, and airport transfers.
+            </p>
+
+            <a href="/fleet" class="hero-btn">Explore Fleet</a>
+        </div>
+    </div>
+
+    <!-- RIGHT SOCIAL ICONS -->
+    <div class="hero-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    </section>
+
+
+
+  
+
+
+    <section class="about">
+
+    <div class="about-container">
+
+        <!-- LEFT TAG -->
+        <div class="about-left">
+            <span class="about-tag">• ABOUT US</span>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="about-right">
+
+            <p class="about-text">
+                For years, we’ve specialized in offering a premium selection of
+                luxury vehicles—complete with exceptional customer service and
+                dedicated professional chauffeurs. From executive meetings to
+                personal celebrations, our goal is to make every journey smooth,
+                stylish, and stress-free.
+            </p>
+
+            <!-- STATS -->
+            <div class="about-stats">
+
+                <div class="stat">
+                    <h2>JUST STARTED</h2>
+                    <p>Premium Service</p>
+                </div>
+
+                <div class="stat">
+                    <h2>100+</h2>
+                    <p>Clients Served</p>
+                </div>
+
+                <div class="stat">
+                    <h2>90%</h2>
+                    <p>On-Time Arrival Rate</p>
+                </div>
+
+                <div class="stat">
+                    <h2>4/5</h2>
+                    <p>Average Client Rating</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="process">
+
+    <!-- TOP TITLE -->
+    <div class="process-header">
+        <span class="process-tag">• HOW IT WORKS</span>
+        <h2>A Premium Ride in Just a Few Steps</h2>
+        <p>
+            Our process is crafted to offer a smooth, stress-free experience 
+            from the moment you book.
+        </p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="process-container">
+
+        <!-- LEFT IMAGE -->
+        <div class="process-left">
+            <img src="/images/process-image.jpg" alt="car">
+        </div>
+
+        <!-- RIGHT STEPS -->
+        <div class="process-right">
+
+            <div class="step">
+                <span>STEP 1</span>
+                <h3>Choose Your Car</h3>
+                <p>Browse our luxury fleet and pick your perfect ride.</p>
+            </div>
+
+            <div class="step">
+                <span>STEP 2</span>
+                <h3>Select Date & Service</h3>
+                <p>Choose schedule, rental type, and service options.</p>
+            </div>
+
+            <div class="step">
+                <span>STEP 3</span>
+                <h3>Confirm & Personalize</h3>
+                <p>Add preferences and confirm booking easily.</p>
+            </div>
+
+            <div class="step">
+                <span>STEP 4</span>
+                <h3>Enjoy Your Ride</h3>
+                <p>Your chauffeur arrives on time for a smooth journey.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+<section class="cta">
+
+    <div class="cta-content">
+        <h2>
+            Elevate Your Next Journey <br>
+            with a Luxury Ride
+        </h2>
+
+        <p>
+            Enjoy seamless booking, professional chauffeurs, and a premium fleet
+            curated for comfort, moments, and milestones.
+        </p>
+
+        <a href="/fleet" class="cta-btn-main">Start Booking</a>
+    </div>
+
+</section>
+
+
+
+    <%- include("partials/footer") %>
+
+</body>
+</html>

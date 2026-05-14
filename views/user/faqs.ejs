@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+<body>
+
+<%- include("../partials/navbar") %>
+
+<section class="faq-hero">
+
+    <div class="faq-overlay"></div>
+
+    <div class="faq-content">
+
+        <h1>Drive Elite AI Assistant</h1>
+
+        <p>
+            Ask anything about bookings, luxury cars,
+            pricing, chauffeur services, or availability.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="chat-section">
+
+    <div class="chat-container">
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="userMessage"
+                placeholder="Ask AI Assistant..."
+            >
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<%- include("../partials/footer") %>
+
+<script>
+
+async function sendMessage() {
+
+    const input = document.getElementById("userMessage");
+
+    const message = input.value;
+
+    if (!message) return;
+
+    const chat = document.getElementById("chatMessages");
+
+    // USER MESSAGE
+    chat.innerHTML += `
+        <div class="user-chat">
+            ${message}
+        </div>
+    `;
+
+    input.value = "";
+
+    const response = await fetch("/chat", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            message
+        })
+
+    });
+
+    const data = await response.json();
+
+    // AI MESSAGE
+    chat.innerHTML += `
+        <div class="ai-chat">
+            ${data.reply}
+        </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>

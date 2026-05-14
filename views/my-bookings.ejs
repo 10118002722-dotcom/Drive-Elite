@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <%- include("./partials/navbar") %>
+
+    <!-- PAGE TITLE -->
+    <h2 class="page-title">My Bookings</h2>
+
+    <!-- BOOKINGS GRID -->
+    <div class="bookings-container">
+
+        <% if (bookings.length === 0) { %>
+            <p class="no-bookings">No bookings yet</p>
+        <% } %>
+
+        <% bookings.forEach(b => { %>
+
+            <div class="booking-card">
+
+                <!-- HEADER -->
+                <div class="booking-header">
+                    <h3><%= b.car.name %></h3>
+
+                    <span class="status <%= b.status.toLowerCase() %>">
+                        <%= b.status %>
+                    </span>
+                </div>
+
+                <!-- BODY -->
+                <div class="booking-body">
+
+                    <p><strong>From:</strong> <%= b.pickupLocation %></p>
+                    <p><strong>To:</strong> <%= b.dropLocation %></p>
+
+                    <p><strong>Pickup:</strong> <%= b.pickupDate.toDateString() %></p>
+                    <p><strong>Return:</strong> <%= b.returnDate.toDateString() %></p>
+
+                    <p class="price">₹<%= b.totalPrice %> <span>/total</span></p>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+    <%- include("./partials/footer") %>
+
+</body>
+</html>

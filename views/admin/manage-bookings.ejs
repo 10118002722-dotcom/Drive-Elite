@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+<body>
+    
+
+<div class="booking-container">
+
+<% bookings.forEach(b => { %>
+
+    <div class="booking-card">
+
+        <!-- IMAGE -->
+        <div class="booking-image">
+            <img src="<%= b.car.image %>" alt="car">
+            <div class="image-overlay"></div>
+
+            <span class="status <%= b.status %>">
+                <%= b.status %>
+            </span>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="booking-content">
+
+            <h3><%= b.car.name %></h3>
+            <p class="brand"><%= b.car.brand %></p>
+
+            <div class="booking-meta">
+                <p><strong>User:</strong> <%= b.user.name %></p>
+
+                <p>
+                    <strong>Pickup:</strong> 
+                    <%= b.pickupDate.toDateString() %>
+                </p>
+
+                <p>
+                    <strong>Return:</strong> 
+                    <%= b.returnDate.toDateString() %>
+                </p>
+            </div>
+
+            <div class="booking-price">
+                ₹<%= b.totalPrice %><span>/total</span>
+            </div>
+
+            <div class="booking-actions">
+
+                <form action="/admin/booking/<%= b._id %>/confirm" method="POST">
+                    <button class="btn-confirm">Confirm</button>
+                </form>
+
+                <form action="/admin/booking/<%= b._id %>/cancel" method="POST">
+                    <button class="btn-cancel">Cancel</button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<% }) %>
+
+</div>
+
+
+</body>
+</html>

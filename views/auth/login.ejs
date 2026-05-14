@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+     <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include("../partials/navbar") %>
+    <div class="parent">
+
+     
+        
+    <div class="box">
+        
+        <h2>LOGIN TO YOUR ACCOUNT </h2>
+        <p class="subtitle">Access your fleet reservation and exclusive offers</p>
+
+        <form action="/login" method="post">
+            
+            <label>EMAIL</label>
+            <input type="text" name="email" placeholder="email" >
+            <label>PASSWORD</label>
+            <input type="password" name="password" placeholder="password">
+            <% if (error === 'invalid') { %>
+                <p class="error">Incorrect password</p>
+            <% } %>
+
+            <button type="submit">SECURE LOGIN</button>
+            <p class="bottom-text">
+                Don't have an account? <a href="/register">CREATE ACCOUNT</a>
+            </p>
+        
+        </form>
+        
+        </div>
+    
+    </div>
+
+    <%- include("../partials/footer") %>
+</body>
+</html>
